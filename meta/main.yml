@@ -1,12 +1,12 @@
 ---
 galaxy_info:
-  author: 'Andrew Rothstein'
-  description: 'installs age -- a simple, modern and secure file encryption tool'
-  company: 'BlackRock'
+  author: Andrew Rothstein
+  description: installs age -- a simple, modern and secure file encryption tool
+  company: Houlihan Loke
   galaxy_tags: []
   license: MIT
   min_ansible_version: '1.2'
-  namespace: 'andrewrothstein'
+  namespace: andrewrothstein
   platforms:
     - name: Alpine
       versions:
@@ -20,8 +20,8 @@ galaxy_info:
         - trixie
     - name: EL
       versions:
-        - '9'
         - '10'
+        - '9'
     - name: Fedora
       versions:
         - all
@@ -32,6 +32,6 @@ galaxy_info:
       versions:
         - jammy
         - noble
-  role_name: 'age'
+  role_name: age
 dependencies:
   - role: andrewrothstein.unarchivedeps
