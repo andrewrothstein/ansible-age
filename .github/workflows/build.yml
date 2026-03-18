@@ -2,6 +2,7 @@
 name: build
 'on': push
 permissions:
+  contents: read
   packages: write
 jobs:
   dagger-ansible-test-role:
