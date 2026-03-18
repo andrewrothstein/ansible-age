@@ -1,0 +1,14 @@
+---
+- name: Testing andrewrothstein.age role
+  hosts: all
+  tasks:
+    - name: Installing andrewrothstein.age
+      ansible.builtin.include_role:
+        name: '{{ playbook_dir }}'
+    - name: Executing 'age --version'
+      ansible.builtin.command: age --version
+      changed_when: false
+      register: 'age_test_output'
+    - name: Output from 'age --version'
+      ansible.builtin.debug:
+        msg: '{{ age_test_output.stdout }}'

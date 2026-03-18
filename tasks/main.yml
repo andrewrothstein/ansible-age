@@ -1,0 +1,69 @@
+---
+- name: Resolve platform specific vars
+  ansible.builtin.include_vars: '{{ item }}'
+  with_first_found:
+    - files:
+        - '{{ ansible_facts["distribution"] }}-{{ ansible_facts["distribution_release"] }}.yml'
+        - '{{ ansible_facts["distribution"] }}.yml'
+        - '{{ ansible_facts["os_family"] }}.yml'
+      skip: true
+      paths:
+        - '{{ role_path }}/vars'
+- name: Look for install at {{ age_exe }}
+  become: true
+  ansible.builtin.stat:
+    path: '{{ age_exe }}'
+  changed_when: false
+  register: age_binary
+- name: Download and install age
+  when: not age_binary.stat.exists
+  block:
+    - name: Download {{ age_url }}
+      become: true
+      become_user: root
+      ansible.builtin.get_url:
+        url: '{{ age_url }}'
+        dest: '{{ age_tmp_archive }}'
+        checksum: '{{ age_checksum }}'
+        mode: '644'
+    - name: Installing andrewrothstein.unarchivedeps
+      ansible.builtin.include_role:
+        name: andrewrothstein.unarchivedeps
+    - name: Mkdir {{ age_install_dir }}
+      become: true
+      become_user: root
+      ansible.builtin.file:
+        path: '{{ age_install_dir }}'
+        state: directory
+        mode: '755'
+    - name: Unarchive {{ age_tmp_archive }}
+      become: true
+      become_user: root
+      ansible.builtin.unarchive:
+        remote_src: true
+        src: '{{ age_tmp_archive }}'
+        dest: '{{ age_install_dir }}'
+        extra_opts:
+          - --strip-components=1
+        creates: '{{ age_exe }}'
+  always:
+    - name: Rm -f {{ age_tmp_archive }}
+      become: true
+      become_user: root
+      ansible.builtin.file:
+        path: '{{ age_tmp_archive }}'
+        state: absent
+- name: Linking {{ age_link }} to {{ age_exe }}
+  become: true
+  become_user: root
+  ansible.builtin.file:
+    src: '{{ age_exe }}'
+    dest: '{{ age_link }}'
+    state: link
+- name: Linking {{ age_keygen_link }} to {{ age_keygen_exe }}
+  become: true
+  become_user: root
+  ansible.builtin.file:
+    src: '{{ age_keygen_exe }}'
+    dest: '{{ age_keygen_link }}'
+    state: link

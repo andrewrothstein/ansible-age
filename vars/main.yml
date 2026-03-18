@@ -1,0 +1,15 @@
+---
+# vars file for age
+age_os: '{{ ansible_facts["system"] | lower }}'
+age_arch: '{{ age_arch_map[ansible_facts["architecture"]] }}'
+age_platform: '{{ age_os }}-{{ age_arch }}'
+age_name: age-v{{ age_ver }}-{{ age_platform }}
+age_archive: '{{ age_name }}.tar.gz'
+age_tmp_archive: /tmp/{{ age_archive }}
+age_url: '{{ age_mirror }}/v{{ age_ver }}/{{ age_archive }}'
+age_checksum: '{{ age_checksums[age_ver][age_platform] }}'
+age_install_dir: '{{ age_parent_install_dir }}/age-{{ age_ver }}'
+age_exe: '{{ age_install_dir }}/age'
+age_keygen_exe: '{{ age_install_dir }}/age-keygen'
+age_link: '{{ age_parent_install_dir }}/bin/age'
+age_keygen_link: '{{ age_parent_install_dir }}/bin/age-keygen'
