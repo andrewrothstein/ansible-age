@@ -34,4 +34,4 @@ dl_ver() {
     dl $ver linux arm64
 }
 
-dl_ver ${1:-1.3.1}
+dl_ver ${1:-1.3.2}
