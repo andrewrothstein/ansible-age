@@ -1,6 +1,6 @@
 ---
 # defaults file for age
-age_ver: 1.3.2
+age_ver: 1.4.0
 age_mirror: https://github.com/FiloSottile/age/releases/download
 age_arch_map:
   aarch64: arm64
@@ -34,3 +34,16 @@ age_checksums:
     linux-arm: sha256:0ceba62c92701b30b3336abf064714c1a6ea5fa0c75ee367ce36d4f9c0f8e6ce
     # https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-linux-arm64.tar.gz
     linux-arm64: sha256:6b8dc4333c53a5a57c9e5834e3a48f92605d7154014cd07269ff3327db5d37f4
+  '1.4.0':
+    # https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-amd64.tar.gz
+    darwin-amd64: sha256:1e85787809b37cd1917f67029f47f47ee9c9940545beb1f60e08ee5feac3fade
+    # https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-arm64.tar.gz
+    darwin-arm64: sha256:4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876
+    # https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-freebsd-amd64.tar.gz
+    freebsd-amd64: sha256:db3d17de0f5fcc70146d105394c0c3627d1b981c6440e980ff79ac3d22cafbce
+    # https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz
+    linux-amd64: sha256:63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd
+    # https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-arm.tar.gz
+    linux-arm: sha256:691d0d9800eaea8842a3e532c1d35e1cebe1f63c604255887dc8d54c06dafbd5
+    # https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-arm64.tar.gz
+    linux-arm64: sha256:2d6f8a8c3eb30f365103993601a71fce71e57eeccf6a4c43c42192f899eab436
