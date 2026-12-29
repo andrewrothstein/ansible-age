@@ -34,5 +34,3 @@ galaxy_info:
         - noble
         - resolute
   role_name: age
-dependencies:
-  - role: andrewrothstein.unarchivedeps
